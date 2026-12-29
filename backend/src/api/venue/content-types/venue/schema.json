@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "venues",
+  "info": {
+    "singularName": "venue",
+    "pluralName": "venues",
+    "displayName": "Venue",
+    "description": "Physical location of an event, used to place map markers."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "street_address": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "city": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "region": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "latitude": {
+      "type": "decimal",
+      "required": true,
+      "min": -90,
+      "max": 90
+    },
+    "longitude": {
+      "type": "decimal",
+      "required": true,
+      "min": -180,
+      "max": 180
+    },
+    "events": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::event.event",
+      "mappedBy": "venue"
+    }
+  }
+}

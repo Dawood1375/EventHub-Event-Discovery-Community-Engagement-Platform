@@ -1,0 +1,19 @@
+# Optional: run PostgreSQL in Docker instead of installing it.
+#   docker compose up -d
+# Defaults match the generated backend/.env for local development. For anything
+# public, set POSTGRES_PASSWORD (and the same DATABASE_PASSWORD in backend/.env)
+# and do NOT publish the port (remove the `ports` mapping).
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-eventhub_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eventhub_password}
+      POSTGRES_DB: ${POSTGRES_DB:-eventhub}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - eventhub_pgdata:/var/lib/postgresql/data
+volumes:
+  eventhub_pgdata:

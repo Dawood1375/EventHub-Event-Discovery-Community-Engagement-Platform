@@ -1,0 +1,16 @@
+{
+  "name": "eventhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EventHub - Event Discovery & Community Engagement Platform (Next.js + Strapi)",
+  "scripts": {
+    "start": "node scripts/launch.js",
+    "dev": "node scripts/launch.js --dev",
+    "setup": "node scripts/launch.js --setup-only",
+    "check:prod": "node scripts/check-prod-env.js",
+    "reset-data": "node scripts/reset-data.js"
+  },
+  "engines": {
+    "node": ">=18.18.0 <=22.x.x"
+  }
+}
